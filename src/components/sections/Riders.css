@@ -1,0 +1,206 @@
+.riders-section {
+  position: relative;
+  width: 100%;
+  height: 860vh;
+  background: var(--warm-white);
+  overflow: visible;
+}
+
+.riders-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--warm-white);
+}
+
+.riders-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Clickable bike plinth buttons projected onto screen */
+.riders-plinth-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--warm-white);
+  font-family: var(--font-saira);
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 102, 0, 0.65);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s var(--ease), background 0.2s ease;
+}
+
+.riders-plinth-btn:hover {
+  background: var(--orange);
+  color: var(--ink);
+  transform: translate(-50%, -56%);
+}
+
+.riders-plinth-tag {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+.riders-plinth-btn:hover .riders-plinth-tag {
+  color: var(--ink);
+}
+
+/* Trust room end overlay */
+.riders-trust-card {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(84px, 14vh, 130px);
+  transform: translateX(-50%) translateY(18px);
+  z-index: 7;
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  background: rgba(11, 11, 12, 0.88);
+  backdrop-filter: blur(12px);
+  color: var(--warm-white);
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
+}
+
+.riders-trust-card.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.riders-trust-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--orange);
+}
+
+.riders-trust-rating-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--steel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Bottom 4 room plates */
+.riders-rooms-nav {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + var(--bar, 0px));
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.riders-room-plate {
+  padding: 10px 22px;
+  background: var(--ink);
+  color: var(--warm-white);
+  font-family: var(--font-saira);
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: skewX(-16deg);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.riders-room-plate span {
+  display: inline-block;
+  transform: skewX(16deg);
+}
+
+.riders-room-plate.is-active {
+  background: var(--orange);
+  color: var(--ink);
+  transform: skewX(-16deg) translateY(-2px);
+}
+
+.riders-room-plate:hover:not(.is-active) {
+  background: var(--coal);
+  color: var(--orange);
+}
+
+/* Offers band lying across the seam between Riders and Types */
+.offers-band-wrap {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  bottom: -26px;
+  z-index: 30;
+  transform: rotate(-1.5deg);
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.offers-band-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  padding: 10px 0;
+}
+
+.offers-band-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 68;
+  font-size: clamp(20px, 2.5vw, 34px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.offers-band-slashes {
+  letter-spacing: -0.08em;
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .offers-band-wrap {
+    transform: rotate(-2deg);
+  }
+  .riders-rooms-nav {
+    width: calc(100% - 2 * var(--gutter));
+    justify-content: center;
+  }
+  .riders-room-plate {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .riders-trust-card {
+    padding: 14px 16px;
+    bottom: calc(68px + var(--bar, 0px));
+  }
+}

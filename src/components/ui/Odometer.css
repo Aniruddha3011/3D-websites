@@ -1,0 +1,39 @@
+.odometer {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.odometer-digit-wrap {
+  position: relative;
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.odometer-drum {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.75s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+  will-change: transform;
+}
+
+.odometer-drum span {
+  display: block;
+  height: 1.05em;
+  line-height: 1.05em;
+  text-align: center;
+}
+
+.odometer-static {
+  display: inline-block;
+  line-height: 1.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer-drum {
+    transition: none;
+  }
+}

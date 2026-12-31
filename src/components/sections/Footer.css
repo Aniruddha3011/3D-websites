@@ -1,0 +1,268 @@
+.footer-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bone);
+  color: var(--ink);
+  padding: clamp(18px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-plate {
+  position: relative;
+  flex: 1;
+  background: var(--orange);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: clamp(28px, 5vh, 56px) clamp(24px, 4vw, 60px) calc(24px + var(--bar, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(11, 11, 12, 0.16);
+}
+
+/* Hex bolts in top corners */
+.footer-bolt {
+  position: absolute;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  background: var(--bone);
+}
+
+.footer-bolt--left { left: 20px; }
+.footer-bolt--right { right: 20px; }
+
+.footer-hero-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 24px;
+  padding-top: 12px;
+}
+
+.footer-headline-wrap {
+  position: relative;
+  z-index: 2;
+  transition: clip-path 0.08s linear;
+}
+
+.footer-headline {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 65;
+  font-size: clamp(44px, 7.6vw, 112px);
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.footer-chrome {
+  background: linear-gradient(105deg, #0b0b0c 0%, #f7f5f2 42%, #ffffff 50%, #0b0b0c 64%, #0b0b0c 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: footer-chrome-sweep 3.8s ease-in-out infinite;
+}
+
+.asleep .footer-chrome {
+  animation-play-state: paused;
+}
+
+@keyframes footer-chrome-sweep {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+.footer-sub {
+  margin-top: 16px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer-cta-wrap {
+  margin-top: 22px;
+}
+
+.footer-bike-stage {
+  position: relative;
+  height: clamp(200px, 32vh, 330px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.footer-bike-wrap {
+  position: relative;
+  width: min(460px, 100%);
+  transform-origin: 24% 88%;
+  transition: transform 0.65s var(--ease);
+  will-change: transform;
+}
+
+.footer-bike-wrap.is-wheelie {
+  transform: rotate(-14deg) translateY(-6px);
+}
+
+.footer-bike-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 18px 24px rgba(11, 11, 12, 0.25));
+}
+
+/* Road strip */
+.footer-road {
+  position: relative;
+  height: 44px;
+  margin: 0 calc(-1 * clamp(24px, 4vw, 60px));
+  background: var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.footer-road-dashes {
+  display: flex;
+  gap: 36px;
+  width: 200%;
+  padding-left: 24px;
+}
+
+.footer-road.is-running .footer-road-dashes {
+  animation: road-run 0.55s linear infinite;
+}
+
+.footer-road-dash {
+  flex: 0 0 46px;
+  height: 5px;
+  background: var(--warm-white);
+  border-radius: 2px;
+}
+
+@keyframes road-run {
+  to { transform: translateX(-82px); }
+}
+
+/* Bottom info grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.footer-col-title {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 6px 16px;
+  justify-content: start;
+}
+
+.footer-link-btn {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link-btn:hover {
+  opacity: 0.65;
+}
+
+.footer-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-social-btn:hover {
+  background: var(--ink);
+  color: var(--orange);
+}
+
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 11, 12, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .footer-plate {
+    padding: 24px 18px calc(18px + var(--bar, 0px));
+  }
+  .footer-hero-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-cta-wrap {
+    position: relative;
+    z-index: 4;
+  }
+  .footer-headline {
+    font-size: clamp(34px, 9.5vw, 58px);
+  }
+  .footer-bike-stage {
+    height: auto;
+    min-height: 150px;
+    margin-top: 8px;
+  }
+  .footer-bike-wrap {
+    width: min(320px, 86%);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding-top: 16px;
+  }
+  .footer-links-grid {
+    grid-template-columns: repeat(2, auto);
+    gap: 6px 14px;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

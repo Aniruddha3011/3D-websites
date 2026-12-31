@@ -1,0 +1,51 @@
+.para {
+  margin: 0;
+  font-size: clamp(14px, 1.05vw + 4px, 17px);
+  line-height: 1.5;
+}
+
+.para-word {
+  display: inline-block;
+  transition:
+    transform 0.7s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.55s ease-out,
+    color 0.7s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+  will-change: transform, opacity;
+}
+
+.para-word.is-hidden {
+  opacity: 0;
+  transform: translateY(40%) skewX(-14deg);
+  color: var(--hot, #ff6600);
+}
+
+.para-word.is-in {
+  opacity: 1;
+  transform: translateY(0) skewX(0deg);
+  color: inherit;
+}
+
+.para-touch {
+  transition:
+    transform 0.65s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.5s ease-out;
+}
+
+.para-touch.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.para-touch.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .para-word.is-hidden,
+  .para-touch.is-hidden {
+    opacity: 1;
+    transform: none;
+    color: inherit;
+  }
+}

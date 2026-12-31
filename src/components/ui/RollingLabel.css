@@ -1,0 +1,36 @@
+.rolling-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.rolling-char-box {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+}
+
+.rolling-char-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.38s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.rolling-char-track span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+
+.rolling-trigger:hover .rolling-char-track,
+.rolling-trigger:focus-visible .rolling-char-track,
+.rolling-label.is-hovered .rolling-char-track {
+  transform: translateY(-50%);
+}
+
+@media (hover: none) {
+  .rolling-trigger:hover .rolling-char-track {
+    transform: none;
+  }
+}

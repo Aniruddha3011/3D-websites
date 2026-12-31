@@ -1,0 +1,362 @@
+.showroom-section {
+  position: relative;
+  width: 100%;
+  height: 190dvh;
+  background: var(--ink);
+  overflow: clip;
+}
+
+.showroom-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.showroom-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  cursor: grab;
+}
+
+.showroom-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.showroom-lineup-head {
+  position: absolute;
+  top: clamp(78px, 11vh, 110px);
+  left: var(--gutter);
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
+}
+
+.showroom-lineup-head.is-hidden {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+.showroom-title {
+  font-size: clamp(36px, 5.4vw, 72px);
+  color: var(--warm-white);
+}
+
+.showroom-sub {
+  margin-top: 8px;
+  color: rgba(247, 245, 242, 0.78);
+}
+
+/* Projected bike buttons */
+.showroom-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.showroom-labels.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.showroom-bike-btn {
+  position: absolute;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 12px;
+  color: var(--warm-white);
+  transition: color 0.25s ease, opacity 0.3s ease;
+}
+
+.showroom-bike-btn.is-dimmed {
+  opacity: 0.45;
+}
+
+.showroom-bike-name {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 68;
+  font-size: clamp(14px, 1.3vw, 19px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transition: color 0.25s ease;
+}
+
+.showroom-bike-btn:hover .showroom-bike-name,
+.showroom-bike-btn:focus-visible .showroom-bike-name {
+  color: var(--orange);
+}
+
+.showroom-bike-price {
+  font-size: clamp(12px, 1vw, 14px);
+  color: rgba(247, 245, 242, 0.75);
+  margin-top: 4px;
+}
+
+.showroom-bike-line {
+  width: 100%;
+  height: 2px;
+  margin-top: 4px;
+  background: var(--orange);
+  transform: scaleX(0) skewX(-18deg);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease);
+}
+
+.showroom-bike-btn:hover .showroom-bike-line,
+.showroom-bike-btn:focus-visible .showroom-bike-line {
+  transform: scaleX(1) skewX(-18deg);
+}
+
+/* Configurator panel */
+.config-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 38vw);
+  z-index: 12;
+  background: rgba(11, 11, 12, 0.92);
+  backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(247, 245, 242, 0.1);
+  padding: clamp(20px, 3vh, 32px) clamp(20px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateX(100%);
+  transition: transform 0.75s var(--ease);
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.config-panel.is-open {
+  transform: translateX(0);
+}
+
+.config-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(247, 245, 242, 0.85);
+  align-self: flex-start;
+  padding: 4px 0;
+  transition: color 0.2s ease, transform 0.25s var(--ease);
+}
+
+.config-back:hover {
+  color: var(--orange);
+  transform: translateX(-3px);
+}
+
+.config-name {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 0.88;
+  color: var(--warm-white);
+}
+
+.config-price {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 82;
+  font-size: clamp(20px, 2vw, 28px);
+  color: var(--warm-white);
+  margin-top: 6px;
+}
+
+.config-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.config-group-title {
+  font-weight: 700;
+  color: var(--warm-white);
+}
+
+.config-group-val {
+  color: var(--steel);
+}
+
+.config-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.config-swatch {
+  height: 36px;
+  flex: 1;
+  border-radius: 6px;
+  border: 1.5px solid rgba(247, 245, 242, 0.22);
+  transition: flex 0.38s var(--ease), border-color 0.25s ease, transform 0.25s ease;
+}
+
+.config-swatch.is-active {
+  flex: 2.3;
+  border-color: var(--warm-white);
+  box-shadow: 0 0 0 1px var(--ink) inset;
+}
+
+.config-lighting {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(21, 21, 23, 0.8);
+}
+
+.config-light-btn {
+  padding: 9px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(247, 245, 242, 0.72);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.config-light-btn.is-active {
+  background: var(--warm-white);
+  color: var(--ink);
+}
+
+.config-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(247, 245, 242, 0.1);
+  padding-top: 10px;
+}
+
+.config-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(247, 245, 242, 0.06);
+}
+
+.config-spec-lbl {
+  color: var(--steel);
+}
+
+.config-spec-val {
+  font-weight: 700;
+  color: var(--warm-white);
+}
+
+.config-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-hint {
+  font-size: 12px;
+  color: var(--steel);
+  text-align: center;
+}
+
+/* Orange slats transition for openBike() */
+.slats-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  pointer-events: none;
+}
+
+.slat-bar {
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (max-height: 760px) and (min-width: 769px) {
+  .config-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .showroom-bike-btn {
+    padding: 4px 6px;
+  }
+  .showroom-bike-name {
+    font-size: 11px;
+  }
+  .showroom-bike-price {
+    font-size: 11px;
+  }
+  .config-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 56dvh;
+    border-left: none;
+    border-top: 1px solid rgba(247, 245, 242, 0.14);
+    transform: translateY(100%);
+    padding: 14px var(--gutter) calc(14px + var(--bar, 0px));
+    gap: 6px;
+  }
+  .config-panel.is-open {
+    transform: translateY(0);
+  }
+  .config-name {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+  .config-price {
+    font-size: 18px;
+  }
+  .config-swatch {
+    height: 28px;
+  }
+  .config-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 12px;
+    padding-top: 6px;
+  }
+  .config-spec-row {
+    font-size: 12px;
+    padding-bottom: 3px;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 960px) {
+  .config-panel {
+    top: 0;
+    left: auto;
+    width: 52vw;
+    height: 100%;
+    border-top: none;
+    border-left: 1px solid rgba(247, 245, 242, 0.14);
+    transform: translateX(100%);
+  }
+  .config-panel.is-open {
+    transform: translateX(0);
+  }
+}

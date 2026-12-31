@@ -1,0 +1,224 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 400dvh;
+  background: var(--ink);
+  overflow: clip;
+}
+
+.hero-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(11, 11, 12, 0.15) 0%, rgba(11, 11, 12, 0.65) 100%),
+    linear-gradient(180deg, rgba(11, 11, 12, 0.55) 0%, transparent 28%, transparent 65%, rgba(11, 11, 12, 0.85) 100%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 96px var(--gutter) calc(28px + var(--bar, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-msg {
+  position: absolute;
+  inset: 0;
+  padding: 96px var(--gutter) 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--ease), transform 0.65s var(--ease);
+}
+
+.hero-msg.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-msg--center {
+  align-items: center;
+  text-align: center;
+}
+
+.hero-msg--left {
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-end;
+  padding-bottom: 130px;
+}
+
+.hero-msg--right {
+  align-items: flex-end;
+  text-align: right;
+  justify-content: flex-end;
+  padding-bottom: 130px;
+}
+
+.hero-kicker {
+  font-family: var(--font-saira);
+  font-weight: 800;
+  font-size: clamp(13px, 1.2vw, 17px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-size: clamp(48px, 10.5vw, 148px);
+  line-height: 0.84;
+  color: var(--warm-white);
+  text-shadow: 0 14px 48px rgba(0, 0, 0, 0.55);
+  max-width: 14ch;
+}
+
+.hero-msg--center .hero-title {
+  font-size: clamp(54px, 12.5vw, 176px);
+  max-width: none;
+}
+
+.hero-sub {
+  margin-top: 14px;
+  max-width: 44ch;
+  color: rgba(247, 245, 242, 0.88);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 245, 242, 0.32);
+  background: rgba(11, 11, 12, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-white);
+  transition: opacity 0.4s ease;
+}
+
+.hero-scroll-cue.is-gone {
+  opacity: 0;
+}
+
+.hero-stats {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+.hero-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-stat-icon {
+  color: var(--orange);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.hero-stat-val {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 80;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1;
+  color: var(--warm-white);
+}
+
+.hero-stat-lbl {
+  font-size: 12px;
+  color: rgba(247, 245, 242, 0.72);
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .hero-msg--center .hero-title {
+    font-size: clamp(38px, 12.5vw, 76px);
+  }
+  .hero-title {
+    font-size: clamp(34px, 10.5vw, 64px);
+  }
+  .hero-msg--left,
+  .hero-msg--right {
+    padding-bottom: 140px;
+    max-width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero-bottom {
+    justify-content: center;
+  }
+  .hero-scroll-cue {
+    display: none;
+  }
+  .hero-stats {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-stat-val {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+  .hero-stat-lbl {
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 500px) {
+  .hero-msg {
+    padding: 72px var(--gutter) 72px;
+  }
+  .hero-msg--center .hero-title {
+    font-size: clamp(34px, 11vh, 64px);
+  }
+  .hero-title {
+    font-size: clamp(28px, 9.5vh, 52px);
+  }
+  .hero-overlay {
+    padding: 68px var(--gutter) 16px;
+  }
+}

@@ -1,0 +1,228 @@
+.types-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bone);
+  overflow: hidden;
+  padding-top: 26px;
+}
+
+.types-row {
+  display: flex;
+  width: calc(100% + 12vw);
+  margin-left: -6vw;
+  height: 100%;
+  gap: 6px;
+}
+
+.type-door {
+  position: relative;
+  flex: 0 0 11%;
+  height: 100%;
+  background: var(--orange);
+  color: var(--ink);
+  transform: skewX(-6deg);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    flex-basis 0.65s var(--ease),
+    background-color 0.45s var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.type-door.is-open {
+  flex: 1 1 auto;
+  background: var(--bone);
+  cursor: default;
+}
+
+.type-door-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: skewX(6deg);
+  padding: clamp(54px, 7vh, 84px) clamp(24px, 3vw, 48px) calc(24px + var(--bar, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.type-door-title {
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 55;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition:
+    font-size 0.6s var(--ease),
+    font-variation-settings 0.6s var(--ease),
+    color 0.4s ease;
+  white-space: nowrap;
+}
+
+.type-door.is-open .type-door-title {
+  font-size: clamp(56px, 9.5vw, 132px);
+  font-variation-settings: "wght" 900, "wdth" 110;
+  color: var(--orange);
+}
+
+.type-door-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  align-items: end;
+  gap: 24px;
+  height: 100%;
+  margin-top: 12px;
+}
+
+.type-door-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease) 0.15s, transform 0.55s var(--ease) 0.15s;
+}
+
+.type-door.is-open .type-door-info {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.type-door-desc {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.type-models {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.type-model-btn {
+  position: relative;
+  text-align: left;
+  padding: 6px 0 6px 14px;
+  border-bottom: 1px solid rgba(11, 11, 12, 0.12);
+  color: rgba(11, 11, 12, 0.55);
+  transition: color 0.25s ease;
+}
+
+.type-model-btn.is-active {
+  color: var(--ink);
+}
+
+.type-model-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: var(--orange);
+  transform: skewX(-14deg) scaleY(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.type-model-btn.is-active::before {
+  transform: skewX(-14deg) scaleY(1);
+}
+
+.type-model-name {
+  display: block;
+  font-family: var(--font-saira);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.type-model-price {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.type-bike-stage {
+  position: relative;
+  height: clamp(220px, 48vh, 460px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.type-bike-img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: filter 0.45s var(--ease), transform 0.55s var(--ease);
+}
+
+.type-door:not(.is-open) .type-bike-stage {
+  position: absolute;
+  inset: auto -20% 0 -20%;
+  height: 56%;
+  pointer-events: none;
+}
+
+.type-door:not(.is-open) .type-bike-img {
+  filter: grayscale(1) contrast(1.35) brightness(0.75);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .types-section {
+    padding-top: 18px;
+  }
+  .types-row {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    gap: 4px;
+  }
+  .type-door {
+    flex: 0 0 44px;
+    transform: none;
+  }
+  .type-door.is-open {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .type-door-inner {
+    transform: none;
+    padding: 10px var(--gutter) calc(12px + var(--bar, 0px));
+  }
+  .type-door:not(.is-open) .type-door-title {
+    font-size: 20px;
+  }
+  .type-door:not(.is-open) .type-bike-stage {
+    display: none;
+  }
+  .type-door-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .type-door-info {
+    gap: 10px;
+  }
+  .type-door-desc {
+    font-size: 14px;
+  }
+  .type-bike-stage {
+    height: clamp(120px, 22dvh, 190px);
+  }
+  .type-door.is-open .type-door-title {
+    font-size: clamp(32px, 10vw, 52px);
+  }
+}
